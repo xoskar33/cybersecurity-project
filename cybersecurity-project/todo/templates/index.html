@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo</title>
+</head>
+<body>
+    <h1>My Todo List</h1>
+
+    <p>Logged in as {{ user.username }}</p>
+
+    <form action="/accounts/logout/" method="POST">
+        {% csrf_token %}
+        <input type="submit" value="Logout">
+    </form>
+
+    <h2>Add task</h2>
+
+    <form action="/add/" method="POST">
+        {% csrf_token %}
+        <input type="text" name="title">
+        <input type="submit" value="Add">
+    </form>
+
+    <h2>Tasks</h2>
+
+    {% for task in tasks %}
+        <p>
+            {{ task.title }}
+
+            {% if task.completed %}
+                - Completed
+            {% endif %}
+        </p>
+
+        <form action="/complete/{{ task.id }}/" method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Complete">
+        </form>
+
+        <form action="/delete/{{ task.id }}/" method="POST">
+            {% csrf_token %}
+            <input type="submit" value="Delete">
+        </form>
+    {% endfor %}
+</body>
+</html>
